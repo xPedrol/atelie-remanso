@@ -1,0 +1,114 @@
+@font-face{ font-family:Marcellus; src:url(../fontes/Marcellus.woff2) format('woff2'); font-display:swap }
+@font-face{ font-family:'Hanken Grotesk'; src:url(../fontes/HankenGrotesk.woff2) format('woff2'); font-weight:300 700; font-display:swap }
+:root{
+  --branco:#fff; --marmore:#EEF1F6; --traco:#28324E; --riacho:#3F6FC6; --suave:#5A6584;
+  --calmo:cubic-bezier(.22,.7,.12,1); --t:1.4s; --vh:100vh;
+  --h2:clamp(2.3rem,1.4rem + 3.1vw,4.6rem); --p:clamp(1.06rem,.98rem + .34vw,1.32rem); --lado:clamp(1.25rem,5vw,5.5rem);
+}
+@supports (height:100svh){ :root{ --vh:100svh } }
+*{ box-sizing:border-box; margin:0 }
+html{ -webkit-text-size-adjust:100%; background:#fff }
+.lenis.lenis-stopped{ overflow:clip }
+body{ font:400 var(--p)/1.55 'Hanken Grotesk',system-ui,sans-serif; color:var(--traco); background:#fff; overflow-x:clip }
+h1,h2,h3,.marca{ font-family:Marcellus,'Times New Roman',serif; font-weight:400; line-height:1.06; letter-spacing:-.008em; text-wrap:balance }
+h2{ font-size:var(--h2) } h3{ font-size:clamp(1.5rem,1.2rem + .9vw,2.2rem) } p{ text-wrap:pretty }
+button,input,select{ font:inherit; color:inherit } a{ color:inherit }
+:focus-visible{ outline:2px solid var(--riacho); outline-offset:4px }
+.so-leitor{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.pular{ position:fixed; z-index:60; top:-6rem; left:1rem; background:#fff; padding:.7rem 1rem } .pular:focus{ top:1rem }
+.sonda{ position:absolute; top:0; width:1px; height:var(--vh); visibility:hidden }
+
+#gl{ position:fixed; inset:0; width:100vw; height:100vh; height:100lvh; z-index:1; pointer-events:none }
+[data-sec]{ position:relative }
+.pino{ height:calc(var(--alt) * 1vh) } .pino[style*="--alt:100"]{ height:var(--vh) } .pino .tela{ position:sticky; top:0; height:var(--vh); overflow:clip; z-index:3 }
+#branco .tela{ z-index:0 }
+
+.carga{ position:fixed; inset:0; z-index:50; display:grid; place-content:center; background:#fff; transition:opacity 1.1s var(--calmo),visibility 0s 1.1s } .carga svg{ width:3.4rem }
+.gota-f{ fill:none; stroke:var(--traco); stroke-width:1.4 } .gota-n{ fill:var(--riacho); transform:translateY(calc(var(--c,0) * -80px)); transition:transform .7s var(--calmo) }
+body:not(.carregando) .carga{ opacity:0; visibility:hidden }
+
+.topo{ position:fixed; z-index:20; inset:0 0 auto; display:flex; justify-content:space-between; align-items:center; padding:clamp(.8rem,2vw,1.6rem) var(--lado); pointer-events:none } .topo > *{ pointer-events:auto }
+.marca{ font-size:1.5rem; text-decoration:none; padding:.5rem 0; transition:opacity .6s } body[data-em=abertura] .marca,body[data-em=semana] .marca,body[data-em=tecnicas] .marca{ opacity:0; pointer-events:none }
+.botao{ position:relative; isolation:isolate; border:0; background:none; min-height:3rem; padding:.65rem 1.8rem .7rem; font-weight:600; cursor:pointer; color:#fff }
+.botao::before{ content:''; position:absolute; z-index:-1; inset:-.3rem -.55rem; background:var(--riacho); mask:var(--faixa-b,linear-gradient(#000,#000)) 0 0/100% 100% no-repeat; transition:inset .6s var(--calmo) } .botao:hover::before{ inset:-.5rem -1.1rem -.5rem -.75rem } .botao.grande{ font-size:1.16em; padding:.9rem 2.4rem 1rem }
+
+/* abertura */
+h1{ position:absolute; left:calc(var(--lado) - .04em); top:clamp(5.2rem,17vh,11rem); font-size:clamp(4.3rem,15.2vw,17rem); line-height:.9; letter-spacing:-.025em }
+.abre{ position:absolute; left:var(--lado); bottom:clamp(1.6rem,6vh,4rem); max-width:25rem } .abre p{ font-size:clamp(1.2rem,1.05rem + .6vw,1.6rem); line-height:1.36 }
+.dica{ position:absolute; right:var(--lado); bottom:clamp(1.6rem,6vh,4rem); max-width:16rem; text-align:right; color:var(--suave); font-size:1rem }
+.dedo{ display:none } @media (hover:none){ .dedo{ display:inline } .mouse{ display:none } }
+
+/* o fim da pintura fica embaçado, para não aparecer o limite da seção */
+#abertura .tela > *{ z-index:1 } #abertura .tela::after{ content:''; position:absolute; inset:auto 0 0; height:34vh; pointer-events:none; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); background:linear-gradient(#fff0,#fff 94%); -webkit-mask:linear-gradient(#0000,#000 60%); mask:linear-gradient(#0000,#000 60%) }
+
+/* gota */
+.gota-texto{ position:absolute; inset:0; margin:auto; width:min(40rem,74vw); height:fit-content; text-align:center; color:#fff } .gota-texto h2{ font-size:clamp(2.2rem,1.4rem + 2.7vw,4.2rem) } .gota-texto p{ margin:1.3rem auto 0; max-width:31rem; font-size:1.06em }
+.gota-texto > *{ opacity:0; translate:0 .8rem; transition:opacity .5s,translate .5s } .gota-texto.on > *{ opacity:1; translate:0; transition:opacity 1s,translate 1.4s var(--calmo) } .gota-texto.on p{ transition-delay:.18s }
+
+/* pátio: só o desenho */
+.patio-t{ position:absolute; left:var(--lado); bottom:clamp(1.4rem,5vh,3.4rem) } .patio-d{ position:absolute; right:var(--lado); bottom:clamp(1.6rem,5.6vh,3.8rem); color:var(--suave); font-size:1rem; transition:opacity .8s } .patio-d.usado{ opacity:0 } .patio-t,.patio-d{ text-shadow:0 0 6px #fff,0 0 6px #fff,0 0 12px #fff }
+.girar{ position:absolute; inset:0; cursor:grab; touch-action:pan-y } .girar:active{ cursor:grabbing } .girar:focus-visible{ outline-offset:-10px }
+
+/* técnicas */
+#tecnicas{ padding:12vh var(--lado) 6vh; z-index:3; display:grid; gap:9vh }
+.tec{ display:grid; grid-template-columns:repeat(12,1fr); align-items:center } .estudo{ aspect-ratio:1; grid-row:1 } .estudo img{ display:none; width:100% } .tec-t{ grid-row:1 } .tec-t h2{ font-size:clamp(3.2rem,1.6rem + 6vw,8rem) } .tec-t p{ margin-top:1rem; max-width:27ch; font-size:1.08em }
+.tec-oleo .estudo{ grid-column:1/8; margin-left:calc(var(--lado)*-.6) } .tec-oleo .tec-t{ grid-column:8/13 }
+.tec-aquarela .estudo{ grid-column:7/13; margin-top:-8vh } .tec-aquarela .tec-t{ grid-column:2/7 }
+.tec-guache .estudo{ grid-column:2/9 } .tec-guache .tec-t{ grid-column:9/13 }
+
+/* ruínas soltas (o desenho sai no canvas, na janela deste retângulo) */
+.tec{ position:relative } .ruina{ position:absolute; pointer-events:none } .tec .ruina{ width:27vw; height:19vw; bottom:-5vh } .tec-oleo .ruina,.tec-guache .ruina{ right:calc(var(--lado)*-.6) } .tec-aquarela .ruina{ left:0; bottom:-13vh } .sem3d .ruina{ display:none }
+#semana .ruina{ right:var(--lado); top:13vh; width:36vw; height:25vw; max-height:52vh }
+
+/* sua vez */
+.oficina{ position:absolute; left:var(--lado); top:50%; translate:0 -48%; width:min(25rem,34vw); z-index:2; display:grid; gap:clamp(1.1rem,2.7vh,1.75rem) } .oficina h2{ font-size:clamp(3rem,1.6rem + 4.2vw,6rem) }
+.tecs{ display:flex; flex-wrap:wrap; gap:.1rem 1.5rem } .tecs button,.acoes-tela button{ background:none; border:0; padding:.35rem 0; min-height:2.75rem; cursor:pointer; font-weight:500 }
+.tecs button{ position:relative; font-size:1.12em; color:var(--suave) } .tecs button::after{ content:''; position:absolute; left:-.2rem; right:-.3rem; bottom:.18rem; height:.55rem; background:var(--riacho); mask:var(--faixa) 0 0/100% 100%; clip-path:inset(0 100% 0 0); transition:clip-path .7s var(--calmo) } .tecs [aria-checked=true]{ color:var(--traco) } .tecs [aria-checked=true]::after{ clip-path:inset(0) }
+.cores{ display:grid; grid-template-columns:repeat(6,2.9rem); gap:.35rem } .cores button,.cores label{ position:relative; width:2.9rem; height:2.9rem; border:0; padding:0; background:none; cursor:pointer; display:block }
+.cores button::before,.cores label::before{ content:''; position:absolute; inset:.32rem; background:var(--c); border-radius:47% 53% 58% 42%/52% 44% 56% 48%; box-shadow:inset 0 0 0 1px #28324e2e; transition:inset .5s var(--calmo) } .cores button:nth-child(even)::before{ border-radius:56% 44% 45% 55%/45% 57% 43% 55%; rotate:40deg } .cores [aria-checked=true]::before{ inset:0 } .cores [aria-checked=true]::after{ content:''; position:absolute; inset:-.28rem; border:1.5px solid var(--traco); border-radius:50% }
+.cores label::before{ background:conic-gradient(#F28C74,#F5C83C,#7FB07A,#2F74D0,#9A88DA,#F28C74) } .cores input{ position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer } .cores label:focus-within{ outline:2px solid var(--riacho); outline-offset:3px }
+.tamanho{ display:grid; gap:.3rem; max-width:19rem; color:var(--suave) } .tamanho input{ appearance:none; width:100%; height:2.6rem; background:none; cursor:pointer; margin:0 } .tamanho input::-webkit-slider-runnable-track{ height:1.5rem; background:var(--marmore); clip-path:polygon(0 46%,100% 0,100% 100%,0 54%) } .tamanho input::-moz-range-track{ height:1.5rem; background:var(--marmore); clip-path:polygon(0 46%,100% 0,100% 100%,0 54%) } .tamanho input::-webkit-slider-thumb{ appearance:none; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--traco) } .tamanho input::-moz-range-thumb{ width:1.5rem; height:1.5rem; border:0; border-radius:50%; background:var(--traco) }
+.tamanho input::-webkit-slider-runnable-track{ background:#DCE3F0 }
+.acoes-tela{ display:flex; flex-wrap:wrap; gap:0 1.6rem } .acoes-tela button{ text-decoration:underline; text-underline-offset:.3em; text-decoration-thickness:1px } .acoes-tela button:hover{ text-decoration-thickness:2px } .aviso{ min-height:1.5em; color:var(--suave); font-size:1rem; margin-top:-.8rem }
+.area-tela{ position:absolute; cursor:none; touch-action:none }
+
+/* mistura */
+.mist-t{ position:absolute; left:0; right:0; top:clamp(5rem,13vh,8.5rem); text-align:center; padding:0 var(--lado) } .mist-r{ position:absolute; left:0; right:0; bottom:clamp(1.6rem,6vh,4rem); text-align:center; padding:0 var(--lado); font-size:1.14em } .mist-r b{ font-weight:600 } .mist-r i{ display:inline-block; width:1.1em; height:1.1em; border-radius:47% 53% 58% 42%/52% 44% 56% 48%; vertical-align:-.18em; margin-right:.45em; background:var(--c) }
+.pocas{ position:absolute; inset:0; touch-action:pan-y }
+
+/* bancada e mestres */
+/* névoa: some com o fundo atrás dos textos */
+#bancada .tela::after,#mestres .tela::after,#mistura .tela::after{ content:''; position:absolute; inset:0 0 auto; height:25vh; background:linear-gradient(#fff 30%,#ffffffc4 68%,#fff0); pointer-events:none } #mistura .tela::after{ height:30vh; background:linear-gradient(#fff 10%,#ffffff9e 60%,#fff0) } .banc-t,.mest-t,.mist-t{ z-index:2 }
+.banc-t,.mest-t{ position:absolute; left:var(--lado); right:var(--lado); top:clamp(5rem,12vh,7.5rem); max-width:16em }
+.trilho{ position:absolute; left:0; bottom:clamp(1.6rem,6vh,4rem); display:flex; width:max-content; will-change:transform } .peca{ width:var(--passo); text-align:center; padding:0 1rem } .peca p,.mestre p{ color:var(--suave); margin:.35rem auto 0; max-width:24ch }
+.trilho-m{ bottom:0; padding:0 0 clamp(1.6rem,5vh,3.4rem) } #mestres .tela::before{ content:''; position:absolute; inset:auto 0 0; height:clamp(13rem,36vh,19rem); background:linear-gradient(#fff0,#fff 46%) } .mestre{ width:var(--passo-m); text-align:center; padding:0 1rem; opacity:0; transition:opacity 1.2s } .mestre.on{ opacity:1 }
+
+/* semana */
+#semana{ z-index:3; padding:16vh 0 18vh } #semana > h2,.semana-p{ margin-inline:var(--lado) } #semana > h2{ font-size:clamp(2.6rem,1.4rem + 4.4vw,6.4rem); max-width:9em } .semana-p{ margin-top:1.3rem; max-width:44ch }
+.turmas{ list-style:none; padding:0; margin:7vh 0 0 } .turmas li{ overflow:clip; overflow-clip-margin:1rem; margin-top:-.2rem }
+.turmas button{ position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(8.6rem,1.1fr) 3.4fr auto; gap:1.5rem; align-items:center; width:100%; border:0; background:none; text-align:left; padding:clamp(1.6rem,3.8vh,2.5rem) max(var(--lado),13vw) clamp(1.6rem,3.8vh,2.5rem) var(--lado); cursor:pointer; color:var(--k,var(--traco)) }
+.turmas button::before{ content:''; position:absolute; z-index:-1; inset:.1rem 0; background:var(--tinta); mask:var(--f) 0 0/100% 100% no-repeat; translate:calc((1 - var(--a,1)) * -102%) 0; transition:inset .6s var(--calmo) } .turmas button:hover::before{ inset:-.25rem 0 } .turmas button > *{ opacity:calc((var(--a,1) - .5) * 2.4) }
+.turmas .nome{ font-family:Marcellus,serif; font-size:clamp(1.55rem,1rem + 2vw,2.9rem); line-height:1.08 } .turmas .quando{ line-height:1.3; font-weight:500 } .turmas .preco{ font-weight:600; white-space:nowrap }
+
+/* tela em branco */
+.usada{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none } #branco .convite{ position:relative }
+#branco .tela{ background:var(--linho) center/420px,#F4F5F8; display:grid; place-items:center } .convite{ text-align:center; padding:0 var(--lado); display:grid; justify-items:center; gap:2.4rem } .convite h2{ font-size:clamp(2.8rem,1.4rem + 5vw,7rem); max-width:9.5em } .ficticio{ font-size:.98rem; color:var(--suave) }
+.voltar{ display:none; position:absolute; bottom:1.5rem; min-height:2.75rem; align-content:center } .quieto .dica,.sem3d .marca{ visibility:hidden } .quieto .voltar,.sem3d .voltar{ display:grid }
+
+/* reserva */
+.reserva{ margin:auto; border:0; padding:0; background:none; width:min(31rem,calc(100vw - 2rem)); color:var(--traco) } .reserva::backdrop{ background:#28324e8c } .reserva > *{ background:#fff; padding:clamp(1.6rem,5vw,2.8rem); display:grid; gap:1.15rem } .reserva [hidden]{ display:none } .reserva h2{ font-size:2.3rem } .reserva h2:focus{ outline:0 }
+.reserva label{ display:grid; gap:.3rem; font-weight:500 } .reserva input,.reserva select{ border:0; border-bottom:1.5px solid var(--traco); background:var(--marmore); padding:.7rem .8rem; min-height:3rem; border-radius:0; width:100% } .acoes{ display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; align-items:center; margin:.5rem 0 0 .5rem } .texto{ background:none; border:0; min-height:3rem; text-decoration:underline; text-underline-offset:.3em; cursor:pointer } .erro{ color:#A8362A; font-weight:500 } .erro:empty{ display:none } .reserva .botao{ justify-self:start; margin-left:.4rem }
+
+/* sem WebGL */
+.cartaz{ display:none } .sem3d #gl,.sem3d .girar,.sem3d .patio-d,.sem3d .dica,.sem3d #vez,.sem3d #mistura{ display:none } .sem3d .pino:not(#abertura){ height:auto } .sem3d .pino:not(#abertura) .tela{ position:relative; height:auto; padding:10vh var(--lado) } .sem3d .cartaz,.sem3d .estudo img{ display:block; height:auto; width:min(100%,60rem); margin:auto } .sem3d .patio-t,.sem3d .banc-t,.sem3d .mest-t,.sem3d .trilho,.sem3d .gota-texto{ position:static } .sem3d .gota-texto{ color:inherit } .sem3d .gota-texto > *,.sem3d .mestre{ opacity:1; translate:none } .sem3d .trilho{ flex-wrap:wrap; width:auto; gap:2rem; margin-top:2rem }
+
+@media (max-width:760px),(max-aspect-ratio:9/10){
+  h1{ top:13vh; font-size:22.5vw } .dica{ display:none } .abre{ right:var(--lado); max-width:20rem }
+  .gota-texto{ width:72vw } .gota-texto h2{ font-size:2rem } .gota-texto p{ font-size:1.02rem; line-height:1.45 }
+  .tec{ display:block } .tec .ruina{ position:relative; inset:auto!important; width:64vw; height:44vw; margin:.5rem 0 0 auto } .tec-aquarela .ruina{ margin-left:-4vw } .patio-d{ max-width:9.6rem; text-align:right; line-height:1.35 } #semana .ruina{ position:relative; inset:auto; width:88vw; height:62vw; margin:-8vh auto 1rem } .estudo,.tec-aquarela .estudo{ margin:0 calc(var(--lado)*-1) } .tec-t{ margin-top:-1rem } .tec-t p{ margin-top:.5rem }
+  .oficina{ top:auto; bottom:1rem; translate:none; width:auto; right:var(--lado); gap:.55rem } .oficina h2{ font-size:2.3rem } .tecs{ gap:0 1.2rem } .cores{ grid-template-columns:repeat(6,2.75rem); gap:.2rem .55rem } .cores button,.cores label{ width:2.75rem; height:2.75rem } .tamanho{ grid-template-columns:auto 1fr; align-items:center; gap:1rem; max-width:none; font-size:1rem } .aviso{ position:absolute; bottom:100%; margin:0 }
+  .turmas button{ grid-template-columns:1fr auto; gap:.15rem 1rem; padding-right:16vw } .turmas .nome{ grid-column:1/-1; order:-1 }
+}
+@media (max-width:760px) and (max-height:720px){ .oficina h2{ display:none } }
+@media (min-width:761px) and (max-width:1200px){ .tecs{ gap:.1rem 1rem } .tecs button{ font-size:1.02em } .acoes-tela{ gap:0 1.1rem } }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ transition-duration:.01ms!important; transition-delay:0s!important } }

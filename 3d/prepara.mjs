@@ -1,0 +1,7 @@
+// Põe um fundo leve de tinta atrás dos estudos e converte para o site. node 3d/prepara.mjs
+import {createRequire} from 'node:module'; const sharp=createRequire(import.meta.url)('sharp'); const S='3d/saida/';
+const borrao=(cx,cy,rx,ry,s)=>{let d='';for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,k=1+.09*Math.sin(a*3+s)+.05*Math.sin(a*7+s*2)+.03*Math.sin(a*13+s);d+=(i?'L':'M')+(cx+Math.cos(a)*rx*k).toFixed(1)+' '+(cy+Math.sin(a)*ry*k).toFixed(1)}return d+'Z'};
+const corte={oleo:{left:80,top:0,width:840,height:960},aquarela:{left:130,top:200,width:640,height:640},guache:{left:60,top:120,width:880,height:760}};
+const fundo={oleo:`<path d="${borrao(500,470,395,400,1)}" fill="#CFE0FA"/><path d="${borrao(490,850,350,72,2)}" fill="#B9CDEF"/>`,aquarela:'',guache:`<path d="${borrao(520,440,400,335,4)}" fill="#FCE4DC"/><path d="${borrao(500,735,420,82,6)}" fill="#F4C7BA"/>`};
+for(const n of ['oleo','aquarela','guache']){ const c=corte[n], im=await sharp(S+'estudo_'+n+'.png').extract(c).resize(n==='guache'?860:n==='oleo'?830:960).toBuffer({resolveWithObject:true}); const y=n==='guache'?1000-im.info.height-90:Math.round((1000-im.info.height)/2), x=Math.round((1000-im.info.width)/2);
+ await sharp({create:{width:1000,height:1000,channels:4,background:'#00000000'}}).composite([{input:Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000">${fundo[n]}</svg>`)},{input:im.data,left:x,top:y}]).webp({quality:88}).toFile(`img/estudo-${n}.webp`); }

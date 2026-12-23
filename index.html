@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remanso, ateliê de pintura</title>
+<meta name="description" content="Aulas de óleo, aquarela e guache num ateliê branco no alto do monte. Turmas de até oito pessoas, com material e café incluídos.">
+<meta name="claude:search" content="Site do Remanso, ateliê de pintura fictício. Tudo é branco até alguém pintar: um monte em aquarela, uma gota que vira borrão, um pátio de mármore em 3D que ganha cor, uma tela no tripé em que a pessoa pinta, poças de pigmento que se misturam e uma demão de branco que deixa a tela nova e volta ao começo.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Remanso, ateliê de pintura">
+<meta property="og:description" content="No alto do monte tudo é branco, até alguém pintar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://xpedrol.github.io/atelie-remanso/img/og.jpg">
+<meta property="og:url" content="https://xpedrol.github.io/atelie-remanso/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3c5 7 9 11 9 17a9 9 0 0 1-18 0c0-6 4-10 9-17z' fill='%233F6FC6'/%3E%3C/svg%3E">
+<link rel="preload" href="fontes/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script>setTimeout(function(){ if(!window.__pronto){ document.body.classList.remove('carregando'); document.body.classList.add('sem3d'); } }, 25000);</script>
+</head>
+<body class="carregando">
+<a class="pular" href="#semana">Pular para as turmas</a>
+<div class="carga" role="status"><svg viewBox="0 0 60 80" aria-hidden="true"><path class="gota-f" d="M30 4C44 26 56 38 56 53A26 26 0 0 1 4 53C4 38 16 26 30 4Z"/><clipPath id="gc"><path d="M30 4C44 26 56 38 56 53A26 26 0 0 1 4 53C4 38 16 26 30 4Z"/></clipPath><g clip-path="url(#gc)"><rect class="gota-n" y="80" width="60" height="80"/></g></svg><span class="so-leitor">Preparando as tintas</span></div>
+<div class="sonda" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <a class="marca" href="#abertura">Remanso</a>
+  <button class="botao" type="button" data-reserva="experimental">Reservar aula</button>
+</header>
+
+<main>
+  <section id="abertura" data-sec="abertura" class="pino" style="--alt:100" aria-label="Abertura">
+    <div class="tela">
+      <h1>Remanso</h1>
+      <div class="abre"><p>Ateliê de pintura no alto do monte, onde tudo é branco até alguém pintar.</p></div>
+      <p class="dica"><span class="mouse">Passe o mouse para molhar o papel. Clique para respingar.</span><span class="dedo">Toque no papel para respingar.</span></p>
+    </div>
+  </section>
+
+  <section id="gota" data-sec="gota" class="pino" style="--alt:270" aria-label="O ateliê">
+    <div class="tela"><div class="gota-texto">
+      <h2>Uma gota já muda tudo</h2>
+      <p>O Remanso é um lugar quieto para pintar. Até oito pessoas por turma, luz da manhã, um riacho ao lado. Ninguém precisa saber desenhar para começar.</p>
+    </div></div>
+  </section>
+
+  <section id="patio" data-sec="patio" class="pino" style="--alt:320" aria-label="O pátio">
+    <div class="tela">
+      <h2 class="patio-t">O pátio</h2>
+      <p class="patio-d">Arraste para girar. Clique para jogar tinta.</p>
+      <div class="girar" tabindex="0" role="slider" aria-label="Girar o pátio" aria-valuemin="-43" aria-valuemax="34" aria-valuenow="0"></div>
+      <img class="cartaz" src="img/patio.webp" alt="Pátio de mármore sobre nuvens: uma pintora de chapéu diante do cavalete, colunas, glicínias, uma oliveira e um riacho." width="1100" height="900" loading="lazy">
+    </div>
+  </section>
+
+  <section id="tecnicas" data-sec="tecnicas" aria-label="As técnicas">
+    <article class="tec tec-oleo"><div class="estudo" data-e="0"><img src="img/estudo-oleo.webp" alt="Girassóis num vaso azul" loading="lazy"></div><div class="tec-t"><h2>Óleo</h2><p>Tinta grossa, que guarda a marca do pincel. Seca devagar, então dá tempo de mudar de ideia.</p></div><div class="ruina" data-r="col_toco" aria-hidden="true"></div></article>
+    <article class="tec tec-aquarela"><div class="estudo" data-e="1"><img src="img/estudo-aquarela.webp" alt="Hortênsias azuis e lilases" loading="lazy"></div><div class="tec-t"><h2>Aquarela</h2><p>A água leva a cor para onde quer. Você aprende a hora de parar.</p></div><div class="ruina" data-r="casas" aria-hidden="true"></div></article>
+    <article class="tec tec-guache"><div class="estudo" data-e="2"><img src="img/estudo-guache.webp" alt="Três cerâmicas e um ramo de oliveira" loading="lazy"></div><div class="tec-t"><h2>Guache</h2><p>Cor chapada e fosca, uma por cima da outra. Bom para quem gosta de desenho.</p></div><div class="ruina" data-r="col_caida" aria-hidden="true"></div></article>
+  </section>
+
+  <section id="vez" data-sec="vez" class="pino" style="--alt:150" aria-label="Sua vez de pintar">
+    <div class="tela">
+      <div class="oficina">
+        <h2>Sua vez</h2>
+        <div class="grupo tecs" role="radiogroup" aria-label="Técnica"></div>
+        <div class="grupo cores" role="radiogroup" aria-label="Cor"></div>
+        <label class="grupo tamanho"><span>Tamanho do pincel</span><input type="range" min="0" max="100" value="40"></label>
+        <div class="grupo acoes-tela"><button type="button" data-a="desfaz">Desfazer</button><button type="button" data-a="nova">Tela nova</button><button type="button" data-a="baixa">Baixar a pintura</button></div>
+        <p class="aviso" role="status"></p>
+      </div>
+      <div class="area-tela" aria-label="Tela em branco: pinte com o mouse ou com o dedo" role="img"></div>
+    </div>
+  </section>
+
+  <section id="mistura" data-sec="mistura" class="pino" style="--alt:190" aria-label="Misture as cores">
+    <div class="tela">
+      <h2 class="mist-t">Cinco cores fazem o resto</h2>
+      <p class="mist-r" role="status" data-vazio="Arraste uma poça para dentro da outra."></p>
+      <div class="pocas"></div>
+    </div>
+  </section>
+
+  <section id="bancada" data-sec="bancada" class="pino" style="--alt:460" aria-label="O que está incluído">
+    <div class="tela">
+      <h2 class="banc-t">A bancada já está posta</h2>
+      <div class="trilho">
+        <div class="peca"><h3>Tinta</h3><p>Óleo, aquarela e guache à vontade.</p></div>
+        <div class="peca"><h3>Pincéis</h3><p>Do fio de cabelo à trincha.</p></div>
+        <div class="peca"><h3>Paleta</h3><p>De madeira, uma por pessoa.</p></div>
+        <div class="peca"><h3>Avental e bagunça</h3><p>Pode derramar. O mármore lava.</p></div>
+        <div class="peca"><h3>Café</h3><p>Passado na hora do intervalo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mestres" data-sec="mestres" class="pino" style="--alt:290" aria-label="Quem ensina">
+    <div class="tela">
+      <h2 class="mest-t">Quem pinta ao seu lado</h2>
+      <div class="trilho trilho-m">
+        <div class="mestre"><h3>Inês Prado</h3><p>Óleo. Pinta o mesmo riacho há vinte anos.</p></div>
+        <div class="mestre"><h3>Tomé Arruda</h3><p>Aquarela. Fala pouco e molha muito.</p></div>
+        <div class="mestre"><h3>Lia Campos</h3><p>Guache e cerâmica. Cuida do forno.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="semana" data-sec="semana" aria-label="A semana">
+    <div class="ruina" data-r="templo" aria-hidden="true"></div>
+    <h2>A semana no Remanso</h2>
+    <p class="semana-p">Material, avental e café estão no preço. A aula experimental custa R$ 45 em qualquer turma.</p>
+    <ul class="turmas"></ul>
+  </section>
+
+  <section id="branco" data-sec="branco" class="pino" style="--alt:400" aria-label="Reserva">
+    <div class="tela">
+      <canvas class="usada" aria-hidden="true"></canvas><canvas class="usada largado" aria-hidden="true"></canvas>
+      <div class="convite">
+        <h2>A próxima tela está em branco</h2>
+        <button class="botao grande" type="button" data-reserva="experimental">Reservar aula experimental</button>
+        <p class="ficticio">Remanso e seus professores são fictícios, criados para este site.</p>
+      </div>
+      <a class="voltar" href="#abertura">Voltar ao começo</a>
+    </div>
+  </section>
+</main>
+
+<dialog class="reserva" aria-labelledby="reserva-t">
+  <form method="dialog" novalidate>
+    <h2 id="reserva-t">Reservar aula</h2>
+    <label>Seu nome<input name="nome" autocomplete="name" required></label>
+    <label>WhatsApp ou e-mail<input name="contato" autocomplete="off" required></label>
+    <label>Turma<select name="turma"></select></label>
+    <p class="erro" role="alert"></p>
+    <div class="acoes"><button class="botao" type="submit">Reservar aula</button><button class="texto" type="button" data-fecha>Agora não</button></div>
+    <p class="ficticio">Ateliê fictício: nada do que você escreve sai desta página.</p>
+  </form>
+  <div class="feito" hidden><h2 tabindex="-1"></h2><p></p><button class="botao" type="button" data-fecha>Fechar</button></div>
+</dialog>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
